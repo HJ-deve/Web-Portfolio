@@ -1,42 +1,570 @@
-.header-container {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  margin: 0;
-  padding: 30px;
-  background-color: darkgray;
-  text-align: center;
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css");
 
-  box-sizing: border-box;
+:root {
+  --bg: #07090d;
+  --bg2: #0b0f16;
+
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.68);
+  --muted2: rgba(255, 255, 255, 0.48);
+
+  --card: rgba(255, 255, 255, 0.06);
+  --card2: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.12);
+
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  --shadow2: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  /* 컬러 악센트를 “회색 계열”로 */
+  --accent1: #9ca3af; /* gray-400 */
+  --accent2: #6b7280; /* gray-500 */
+  --accent3: #cbd5e1; /* slate-300 */
+  --accent4: #e5e7eb; /* gray-200 */
+
+  --radius: 20px;
+  --radius2: 28px;
+
+  --container: 1100px;
+  --headerH: 72px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Pretendard",
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    "Apple SD Gothic Neo",
+    "Noto Sans KR",
+    sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(
+      1200px 700px at 20% 10%,
+      rgba(255, 255, 255, 0.1),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 600px at 85% 35%,
+      rgba(255, 255, 255, 0.07),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 700px at 35% 95%,
+      rgba(255, 255, 255, 0.06),
+      transparent 65%
+    ),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  /* 헤더가 sticky라서 앵커 점프 시 가려짐 방지 */
+  scroll-margin-top: calc(var(--headerH) + 24px);
+}
+
+/* 선택 영역 */
+::selection {
+  background: rgba(56, 189, 248, 0.25);
+}
+
+/* =========================
+   1) Page background blobs (CSS only)
+========================= */
+body::before {
+  background:
+    radial-gradient(
+      circle at 25% 30%,
+      rgba(255, 255, 255, 0.11),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 70% 25%,
+      rgba(255, 255, 255, 0.09),
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 40% 75%,
+      rgba(255, 255, 255, 0.06),
+      transparent 55%
+    );
+}
+
+body::after {
+  background:
+    radial-gradient(
+      circle at 70% 80%,
+      rgba(255, 255, 255, 0.08),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 15% 70%,
+      rgba(255, 255, 255, 0.05),
+      transparent 55%
+    );
+  opacity: 0.22;
+}
+
+body::before {
+  background:
+    radial-gradient(
+      circle at 25% 30%,
+      rgba(124, 58, 237, 0.55),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 70% 25%,
+      rgba(56, 189, 248, 0.5),
+      transparent 52%
+    ),
+    radial-gradient(circle at 40% 75%, rgba(34, 197, 94, 0.25), transparent 55%);
+  transform: translate3d(0, 0, 0);
+}
+
+body::after {
+  background:
+    radial-gradient(
+      circle at 70% 80%,
+      rgba(244, 114, 182, 0.45),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 15% 70%,
+      rgba(56, 189, 248, 0.18),
+      transparent 55%
+    );
+  opacity: 0.25;
+}
+
+/* =========================
+   2) Header
+========================= */
+.header-container {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--headerH);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+
+  background: rgba(7, 10, 18, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .header-title {
-  font-size: medium;
   margin: 0;
-  white-space: nowrap;
+  font-size: 18px;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.65)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.header-container ul {
-  gap: 20px;
-  display: flex;
+.header-container nav ul {
   list-style: none;
-  justify-content: flex-end;
-  width: auto;
-  margin: 0;
+  display: flex;
+  gap: 10px;
   padding: 0;
-  background-color: darkgray;
-  text-align: center;
-
-  flex-wrap: nowrap;
-  white-space: nowrap;
+  margin: 0;
+  align-items: center;
 }
 
-.footer-container {
-  width: 100%;
+.header-container nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid transparent;
+
+  transition:
+    transform 250ms var(--ease),
+    background 250ms var(--ease),
+    border-color 250ms var(--ease),
+    color 250ms var(--ease);
+}
+
+.header-container nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+  transform: translateY(-1px);
+}
+
+.header-container nav a:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* =========================
+   3) Layout / Sections
+========================= */
+main {
+  width: min(var(--container), calc(100% - 44px));
   margin: 0 auto;
-  padding: 30px;
+  padding: 24px 0 60px;
+}
+
+section {
+  position: relative;
+  padding: 84px 22px;
+  margin: 18px 0;
+  border-radius: var(--radius2);
+
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.03)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: var(--shadow2);
+
+  overflow: hidden;
+}
+
+/* 섹션 내부 미세한 라이트 */
+section::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background:
+    radial-gradient(
+      700px 280px at 20% 0%,
+      rgba(255, 255, 255, 0.06),
+      transparent 60%
+    ),
+    radial-gradient(
+      600px 260px at 85% 15%,
+      rgba(255, 255, 255, 0.07),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 420px at 50% 120%,
+      rgba(255, 255, 255, 0.04),
+      transparent 65%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+section > * {
+  position: relative;
+  z-index: 1;
+}
+
+section h2 {
+  margin: 0 0 16px;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+section p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+/* =========================
+   4) Home - Hero style
+========================= */
+#Home {
+  padding: 96px 22px;
+  background:
+    radial-gradient(
+      900px 500px at 15% 20%,
+      rgba(124, 58, 237, 0.26),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 480px at 80% 15%,
+      rgba(56, 189, 248, 0.22),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.03)
+    );
+}
+
+#Home h2 {
+  font-size: clamp(40px, 5vw, 64px);
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+#Home p {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* 강조 라인(첫 문장 강조 느낌) */
+#Home p::first-line {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+
+/* =========================
+   5) About - readable card tone
+========================= */
+#About p {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* =========================
+   6) Skills - pill tags style
+========================= */
+#Skills p {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  color: transparent; /* 원문 텍스트는 숨기고, 아래 ::before로 재구성할 수도 있지만
+                          지금은 문자열이 "HTML CSS ..."라서 그대로 쓰되 span이 없어서
+                          CSS만으로 pill화는 한계.
+                          대신 p에 배경 + 타이포로 처리해서 보기좋게 만든다. */
+}
+
+/* Skills가 단일 문장이라 pill로 완벽 분해는 어려움.
+   현실적으로는 p를 코드 박스처럼 보이게 꾸며서 "스택 리스트"처럼 보이게. */
+#Skills p {
+  color: rgba(255, 255, 255, 0.78);
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  letter-spacing: 0.2px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   7) Contact - highlight block
+========================= */
+#Contact p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.1),
+    rgba(124, 58, 237, 0.1),
+    rgba(244, 114, 182, 0.08)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Contact 안의 링크 스타일 (github를 a로 바꿨을 때 대비) */
+#Contact a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================
+   8) Footer
+========================= */
+.footer-container {
+  width: min(var(--container), calc(100% - 44px));
+  margin: 0 auto 28px;
+  padding: 22px;
+
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 10, 18, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: var(--shadow2);
+}
+
+.footer-container small {
+  display: block;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.7;
+}
+
+/* =========================
+   9) Nice-to-have: Section hover lift
+========================= */
+section {
+  transition:
+    transform 350ms var(--ease),
+    border-color 350ms var(--ease),
+    background 350ms var(--ease);
+}
+
+section:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0.03)
+  );
+}
+
+/* =========================
+   10) Responsive
+========================= */
+@media (max-width: 860px) {
+  .header-container {
+    padding: 0 14px;
+  }
+
+  .header-title {
+    font-size: 16px;
+  }
+
+  .header-container nav ul {
+    gap: 6px;
+  }
+
+  .header-container nav a {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  main {
+    width: calc(100% - 26px);
+  }
+
+  section {
+    padding: 70px 16px;
+  }
+
+  section h2 {
+    font-size: 30px;
+  }
+
+  #Home {
+    padding: 86px 16px;
+  }
+
+  #Home p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-container {
+    height: 64px;
+  }
+
+  :root {
+    --headerH: 64px;
+  }
+
+  .header-container nav a {
+    padding: 0 9px;
+  }
+
+  section h2 {
+    font-size: 26px;
+  }
+
+  #Home h2 {
+    font-size: 42px;
+  }
+
+  #Skills p,
+  #Contact p {
+    padding: 14px 14px;
+    border-radius: 14px;
+  }
+}
+
+/* =========================
+   11) Reduced motion
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.skill-icons {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 28px;
   text-align: center;
-  font-weight: bold;
-  background: darkgray;
-  color: white;
+}
+
+.skill-icons li {
+  display: flex;
+  flex-direction: column; /* 🔥 세로 배치 */
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  padding: 24px 16px;
+  border-radius: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.22);
+
+  transition:
+    transform 300ms var(--ease),
+    border-color 300ms var(--ease),
+    background 300ms var(--ease);
+}
+
+.skill-icons li:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.skill-icons i {
+  font-size: 60px; /* 🔥 아이콘 크게 */
+}
+
+.skill-icons span {
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  color: rgba(255, 255, 255, 0.85);
 }
