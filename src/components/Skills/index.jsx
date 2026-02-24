@@ -4,17 +4,21 @@ function Skills() {
       <h2>Skills</h2>
       <p>
         {" "}
-        <ul class="skill-icons">
+        <ul class="skill-icons" style={{
+          display: "flex",
+        }}>
           <li>
-            <i class="devicon-html5-original colored"></i>
+            <i class="devicon-html5-plain colored"></i>
             <span>HTML</span>
           </li>
           <li>
-            <i class="devicon-css3-original colored"></i>
+            <i className="devicon-css3-plain colored"></i>
+\
             <span>CSS</span>
           </li>
           <li>
-            <i class="devicon-javascript-original colored"></i>
+            <i className="devicon-javascript-plain colored"></i>
+
             <span>JavaScript</span>
           </li>
           <li>
@@ -22,11 +26,14 @@ function Skills() {
             <span>React</span>
           </li>
           <li>
-            <i class="devicon-nodejs-original colored"></i>
+            {/*<i class="devicon-nodejs-original colored"></i>*/}
+            <i className="devicon-nodejs-plain-wordmark colored"></i>
             <span>Node.js</span>
           </li>
           <li>
-            <i class="devicon-github-original colored"></i>
+
+
+            <i className="devicon-github-original colored"></i>
             <span>GitHub</span>
           </li>
         </ul>

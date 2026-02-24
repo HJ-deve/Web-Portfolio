@@ -538,14 +538,13 @@ section:hover {
   display: flex;
   flex-direction: column; /* 🔥 세로 배치 */
   align-items: center;
-  justify-content: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 3px;
+  min-width: 100px;
 
-  padding: 24px 16px;
+  padding: 44px 16px;
   border-radius: 20px;
 
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.22);
 
   transition:
     transform 300ms var(--ease),
